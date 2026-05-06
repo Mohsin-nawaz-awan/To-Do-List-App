@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 10px;
+            margin-left: 5px;
+        }
+        li {
+            margin: 10px;
+            list-style: none;
+        }
+</style>
+<body>
+    <h2>To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+
+</body>
+<script>
+     function addTask() {
+            let input = document.getElementById("taskInput");
+            let taskText = input.value;
+
+            if (taskText === "") return;
+
+            let li = document.createElement("li");
+            li.innerText = taskText;
+
+            let removeBtn = document.createElement("button");
+            removeBtn.innerText = "Remove";
+            removeBtn.onclick = function () {
+                li.remove();
+            };
+
+            li.appendChild(removeBtn);
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = ""; // clear input
+        }
+</script>
+</html>
